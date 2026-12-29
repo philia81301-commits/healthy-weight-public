@@ -63,6 +63,18 @@ a{color:var(--rx)}
 .card.eat::after{background:var(--diet)}   .card.eat .lv{color:var(--diet)}
 .card.meds::after{background:var(--rx)}    .card.meds .lv{color:var(--rx)}
 .card.clinic::after{background:var(--flag)}.card.clinic .lv{color:var(--flag)}
+/* 居家運動頁：一個動作一張卡 */
+.exs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:22px}
+.ex{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;scroll-margin-top:84px}
+.ex video{display:block;width:100%;aspect-ratio:16/9;background:#E4EBE8}
+.ex .bd{padding:16px 20px 20px}
+.ex h3{margin:0 0 8px;font-size:23px;font-family:"LXGW WenKai TC",serif}
+.ex dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 14px;font-size:16.5px;line-height:1.6}
+.ex dt{color:var(--muted);white-space:nowrap} .ex dd{margin:0}
+.ex .dose{font-weight:700;color:var(--move)} .ex .no{color:var(--flag);font-weight:700}
+.exnav{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 22px}
+.exnav a{padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);text-decoration:none;font-size:16px}
+.exnav a:hover{border-color:var(--move)}
 .card.tool{background:var(--move-soft)}
 .card.tool::after{background:var(--move)}
 

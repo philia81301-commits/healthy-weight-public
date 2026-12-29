@@ -4,6 +4,11 @@
 
 ## ⏯️ 目前做到哪
 
+**2026-12-29（office 這台）：新增「居家運動」頁，六支影片定稿，醫師看過整頁後同意上線**
+- 清單 `content/居家運動.json`；影片與封面 `design/home-exercise/<id>.mp4`、`<id>-poster.jpg`；加動作＝加一筆＋放檔案＋重建
+- 影片原檔與程式在 `Obesity-lecture/video/exercise-3d/`；頁內是 720p 定稿，換片用該資料夾的 `finish.sh`
+- 待辦：補六個動作的次數、台階高度、停止與先問醫師條件的文獻出處（醫師決定先上線、之後補）
+
 **網站已上線，七章內容全數審定**：<https://philia81301-commits.github.io/healthy-weight-public/>
 
 2026-11-25 參考 TMASO 疾病認知網站（藥廠贊助的單頁導流頁）改版，四項全部醫師審定並上線：

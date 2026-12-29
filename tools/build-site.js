@@ -401,6 +401,18 @@ a{color:var(--rx)}
 .card.eat::after{background:var(--diet)}   .card.eat .lv{color:var(--diet)}
 .card.meds::after{background:var(--rx)}    .card.meds .lv{color:var(--rx)}
 .card.clinic::after{background:var(--flag)}.card.clinic .lv{color:var(--flag)}
+/* 居家運動頁：一個動作一張卡 */
+.exs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:22px}
+.ex{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;scroll-margin-top:84px}
+.ex video{display:block;width:100%;aspect-ratio:16/9;background:#E4EBE8}
+.ex .bd{padding:16px 20px 20px}
+.ex h3{margin:0 0 8px;font-size:23px;font-family:"LXGW WenKai TC",serif}
+.ex dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 14px;font-size:16.5px;line-height:1.6}
+.ex dt{color:var(--muted);white-space:nowrap} .ex dd{margin:0}
+.ex .dose{font-weight:700;color:var(--move)} .ex .no{color:var(--flag);font-weight:700}
+.exnav{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 22px}
+.exnav a{padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);text-decoration:none;font-size:16px}
+.exnav a:hover{border-color:var(--move)}
 .card.tool{background:var(--move-soft)}
 .card.tool::after{background:var(--move)}
 
@@ -1171,6 +1183,10 @@ CHAPTERS.forEach((b, idx) => {
   if (b.slug === 'check') {
     withToc += '\n<div class="warn" style="background:var(--move-soft);border-left-color:var(--move);color:#0B4A2C"><b>懶得自己算？</b>用 <a href="check-tool.html">30 秒自評工具</a>，輸入三個數字直接看你的燈號（純本機計算，不上傳資料）。</div>';
   }
+  // 第⑤章文末加居家運動連結
+  if (b.slug === 'move') {
+    withToc += '\n<div class="warn" style="background:var(--move-soft);border-left-color:var(--move);color:#0B4A2C"><b>想跟著影片做？</b>到 <a href="home-exercise.html">居家運動</a>，每個動作都有約 1 分鐘的示範影片。</div>';
+  }
   const prev = CHAPTERS[idx - 1], next = CHAPTERS[idx + 1];
   const chnav = `<div class="chnav">${prev ? `<a href="${prev.slug}.html">← ${prev.level}：${esc(prev.title)}</a>` : '<span></span>'}${next ? `<a class="next" href="${next.slug}.html">${next.level}：${esc(next.title)} →</a>` : `<a class="next" href="check-tool.html">30 秒自評工具 →</a>`}</div>`;
   const html = page({
@@ -1190,6 +1206,47 @@ fs.writeFileSync(path.join(DOCS, 'check-tool.html'), page({
   crumb: '<span class="crumb">自評工具</span><a class="ovbtn" href="./">總覽</a>',
   body: TOOL_BODY,
 }), 'utf8');
+
+// 居家運動頁：清單在 content/居家運動.json，影片在 design/home-exercise/
+const HOME_EX = JSON.parse(fs.readFileSync(path.join(CONTENT, '居家運動.json'), 'utf8')).groups;
+const HOME_EX_N = HOME_EX.reduce((n, g) => n + g.items.length, 0);
+{
+  const from = path.join(ROOT, 'design', 'home-exercise'), to = path.join(DOCS, 'assets', 'home-exercise');
+  fs.mkdirSync(to, { recursive: true });
+  const ver = {};
+  for (const g of HOME_EX) for (const x of g.items) for (const f of [`${x.id}.mp4`, `${x.id}-poster.jpg`]) {
+    const src = path.join(from, f);
+    if (!fs.existsSync(src)) throw new Error(`居家運動缺檔案：design/home-exercise/${f}`);
+    fs.copyFileSync(src, path.join(to, f));
+    ver[f] = require('crypto').createHash('md5').update(fs.readFileSync(src)).digest('hex').slice(0, 8); // 換片後手機才不會卡在舊片
+  }
+  const url = f => `assets/home-exercise/${f}?v=${ver[f]}`;
+  const card = x => `<section class="ex" id="${x.id}">
+      <video src="${url(`${x.id}.mp4`)}" poster="${url(`${x.id}-poster.jpg`)}" controls playsinline preload="none" aria-label="${esc(x.name)}示範影片"></video>
+      <div class="bd"><h3>${esc(x.name)}</h3>
+        <dl><dt>練哪裡</dt><dd>${esc(x.train)}</dd><dt>要準備</dt><dd>${esc(x.need)}</dd><dt>做多少</dt><dd class="dose">${esc(x.dose)}</dd><dt class="no">先停下來</dt><dd>${esc(x.stop)}</dd><dt class="no">先問醫師</dt><dd>${esc(x.ask)}</dd></dl>
+      </div></section>`;
+  fs.writeFileSync(path.join(DOCS, 'home-exercise.html'), page({
+    title: '居家運動｜健康體重管理',
+    desc: `在家就能做的肌力運動，${HOME_EX_N} 個動作都有示範影片、旁白與字幕，附每次做多少與什麼情況要停。`,
+    crumb: '<span class="crumb">居家運動</span><a class="ovbtn" href="./">總覽</a>',
+    body: `<div class="wrap">
+  <div class="hero">
+    <h1>居家運動</h1>
+    <p>在家就能做的肌力運動，每支影片約 1 分鐘，有旁白和字幕。每週至少做 2 天，次數先少一點，習慣了再加。</p>
+  </div>
+  <div class="warn"><b>開始之前</b>：地板保持乾燥，穿防滑的鞋子，旁邊要有穩固的東西可以扶。動作放慢，正常呼吸，不要憋氣。出現胸痛、很喘或頭暈，馬上停下來並就醫。</div>
+  ${HOME_EX.map(g => `<div class="sec">${esc(g.title)}</div>
+  <p>${esc(g.intro)}</p>
+  <nav class="exnav" aria-label="${esc(g.title)}動作">${g.items.map(x => `<a href="#${x.id}">${esc(x.name)}</a>`).join('')}</nav>
+  <div class="exs">
+    ${g.items.map(card).join('\n    ')}
+  </div>`).join('\n  ')}
+  <p class="src">影片為 3D 動畫示範，旁白是電腦合成語音。3D 人物：Microsoft Rocketbox（MIT 授權）。</p>
+  <div class="chnav"><a href="move.html">← 第⑤章：動：不是苦練，是動得對</a><span></span></div>
+</div>`,
+  }), 'utf8');
+}
 
 // 首頁
 const cardHtml = (cls, lv, title, desc, href) =>
@@ -1229,6 +1286,14 @@ const home = page({
       <p>輸入身高、體重、腰圍三個數字，馬上知道你是綠燈、黃燈還是紅燈，以及下一步該做什麼。</p>
     </div>
     <span class="tb-go">開始測 →</span>
+  </a>
+  <a class="toolban" style="margin-top:16px" href="home-exercise.html">
+    <div class="tb-txt">
+      <span class="lv">${HOME_EX_N} 個動作・每支約 1 分鐘</span>
+      <h3>居家運動</h3>
+      <p>跟著影片在家練肌力，每個動作都有旁白、字幕，也寫清楚做多少下、什麼情況要停。</p>
+    </div>
+    <span class="tb-go">看影片 →</span>
   </a>
 
   <div class="sec">一分鐘看懂（點任一頁進對應章節）</div>
@@ -1273,4 +1338,4 @@ const home = page({
 fs.writeFileSync(path.join(DOCS, 'index.html'), home, 'utf8');
 fs.writeFileSync(path.join(DOCS, '.nojekyll'), '', 'utf8');
 
-console.log(`✅ 已產出 docs/：${built} 篇章節頁、1 個自評工具、1 個首頁、${ASSETS.length} 張插圖`);
+console.log(`✅ 已產出 docs/：${built} 篇章節頁、1 個自評工具、居家運動 ${HOME_EX_N} 個動作、1 個首頁、${ASSETS.length} 張插圖`);
