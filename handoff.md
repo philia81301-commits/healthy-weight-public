@@ -7,7 +7,7 @@
 **2026-12-29（office 這台）：新增「居家運動」頁，六支影片定稿，醫師看過整頁後同意上線**
 - 清單 `content/居家運動.json`；影片與封面 `design/home-exercise/<id>.mp4`、`<id>-poster.jpg`；加動作＝加一筆＋放檔案＋重建
 - 影片原檔與程式在 `Obesity-lecture/video/exercise-3d/`；頁內是 720p 定稿，換片用該資料夾的 `finish.sh`
-- 待辦：補六個動作的次數、台階高度、停止與先問醫師條件的文獻出處（醫師決定先上線、之後補）
+- 2026-12-30 改版（醫師審定、看過同意上線）：提踵 10–15 下、靠牆半蹲先停 10 秒、深蹲類第一次做先問醫師、登階第一次要有人陪；頁尾加出處。文獻對照在 `Obesity-lecture/video/exercise-3d/文獻審閱表.md`
 
 **網站已上線，七章內容全數審定**：<https://philia81301-commits.github.io/healthy-weight-public/>
 
@@ -63,6 +63,7 @@
 
 ## 🕐 最後更新
 
+- 2026-12-30 @ X108521：居家運動頁改版上線（L3 Obsidian 未更新）
 - 時間：2026-11-25（TMASO 參考改版四項上線）
 - 更新者：Claude Code（Opus 5.5）@ X108521
 - Git push：✅ 已推（四項上線 `5577bbc`→`a596419`，收工 `29c131f`＋本次回填 commit）

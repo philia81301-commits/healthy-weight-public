@@ -1242,6 +1242,7 @@ const HOME_EX_N = HOME_EX.reduce((n, g) => n + g.items.length, 0);
   <div class="exs">
     ${g.items.map(card).join('\n    ')}
   </div>`).join('\n  ')}
+  <p class="src">次數與頻率參考 WHO 2020 身體活動指引、英國骨質疏鬆運動共識（2022）、美國運動醫學會 2026 立場聲明；停止條件參考 Otago 運動手冊與國民健康署《長者防跌妙招手冊》。台階高度與靠牆半蹲的秒數，為醫師依安全考量建議。</p>
   <p class="src">影片為 3D 動畫示範，旁白是電腦合成語音。3D 人物：Microsoft Rocketbox（MIT 授權）。</p>
   <div class="chnav"><a href="move.html">← 第⑤章：動：不是苦練，是動得對</a><span></span></div>
 </div>`,
